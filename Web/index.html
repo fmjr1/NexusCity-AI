@@ -2,15 +2,23 @@
 <html lang="pt-pt">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexus City AI | Dashboard</title>
+    
+    <!-- Fontes Futuristas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="dashboard">
+        <!-- Menu Lateral -->
         <aside class="sidebar">
             <h2 class="logo">NEXUS AI</h2>
             <nav>
-                <button class="active">📍 Mapa Urbano</button>
+                <button class="active">📍 Radar Urbano</button>
                 <button>👁️ Vision Scan</button>
                 <button>📸 Pulse Feed</button>
             </nav>
@@ -20,29 +28,47 @@
             </div>
         </aside>
 
+        <!-- Conteúdo Principal -->
         <main class="main-content">
             <header>
                 <h1>Painel de Controlo Inteligente</h1>
                 <div class="search-bar">
-                    <input type="text" placeholder="Pergunte à Aura...">
+                    <input type="text" placeholder="Pergunte à Aura (ex: Status, Braga, Porto)...">
                 </div>
             </header>
 
             <section class="stats-grid">
+                <!-- CARTÃO 1: RADAR TÁTICO -->
                 <div class="card glass">
-                    <h3>Mobilidade Tesla</h3>
-                    <p>Trânsito: Fluído (VCI/Porto)</p>
+                    <h3>📍 Monitorização (Braga)</h3>
+                    <div id="radar-container">
+                        <div class="radar-sweep"></div>
+                        <div class="aura-orb center"></div>
+                        <div class="grid-lines"></div>
+                    </div>
                 </div>
+
+                <!-- CARTÃO 2: SEGURANÇA -->
                 <div class="card glass">
                     <h3>Segurança Urbana</h3>
                     <p>Câmaras: Ativas (Braga)</p>
+                    <p class="status-text">Encriptação: AES-256</p>
                 </div>
+
+                <!-- CARTÃO 3: PULSE FEED (DINÂMICO) -->
                 <div class="card glass">
-                    <h3>Social Pulse</h3>
-                    <p>Eventos: 4 detetados</p>
+                    <h3>📸 Social Pulse</h3>
+                    <div id="pulse-container" style="height: 120px; overflow: hidden; margin-top: 10px;">
+                        <ul id="pulse-list" style="list-style: none; font-size: 0.75rem; color: #b0b0b0;">
+                            <!-- As notificações de Braga/Porto aparecerão aqui -->
+                        </ul>
+                    </div>
+                    <p class="status-text" style="color: #00f2ff; font-size: 0.6rem; margin-top: 10px;">📡 Ligado ao Eixo Norte...</p>
                 </div>
             </section>
         </main>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

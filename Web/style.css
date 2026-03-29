@@ -2,47 +2,95 @@
 
 body {
     height: 100vh;
-    background: linear-gradient(135deg, #020024, #090979, #00d4ff);
-    font-family: 'Segoe UI', sans-serif;
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    background: radial-gradient(circle at top right, #0d0d1a, #16213e, #0a0a12);
+    font-family: 'Inter', sans-serif;
+    color: #e0e0e0;
+    display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
 }
 
 .dashboard {
     width: 95%; height: 90vh;
-    background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(15px); /* Efeito Vidro */
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 25px;
-    display: flex;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    border-radius: 30px; display: flex;
 }
 
 .sidebar {
     width: 260px; background: rgba(0, 0, 0, 0.4);
-    padding: 40px 20px; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 40px; display: flex; flex-direction: column;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif; color: #00f2ff;
+    letter-spacing: 2px; margin-bottom: 50px;
+}
+
+nav { display: flex; flex-direction: column; gap: 15px; }
+
+nav button {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white; padding: 12px; border-radius: 10px; cursor: pointer; text-align: left;
+}
+
+nav button.active, nav button:hover {
+    background: #00f2ff; color: #020024; box-shadow: 0 0 15px #00f2ff;
 }
 
 .main-content { flex: 1; padding: 40px; }
 
+h1 { font-family: 'Orbitron', sans-serif; margin-bottom: 20px; }
+
+.search-bar input {
+    width: 100%; padding: 15px; background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 15px;
+    color: white; outline: none; margin-bottom: 30px;
+}
+
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
 .glass {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 20px; border-radius: 20px;
 }
 
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.glass h3 { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #00f2ff; margin-bottom: 10px; }
+
+.status-text { color: #00f2ff; font-size: 0.7rem; margin-top: 10px; opacity: 0.8; }
+
+/* --- ESTILO DO RADAR (DEFINITIVO) --- */
+#radar-container {
+    height: 180px; width: 100%; background: #050510;
+    border-radius: 15px; position: relative; overflow: hidden;
+    border: 1px solid rgba(0, 242, 255, 0.2);
+}
+
+.grid-lines {
+    position: absolute; width: 100%; height: 100%;
+    background-image: radial-gradient(rgba(0, 242, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.radar-sweep {
+    position: absolute; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(0, 242, 255, 0.2));
+    top: -50%; left: -50%; animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 .aura-orb {
-    width: 20px; height: 20px; background: #00f2ff; border-radius: 50%;
-    box-shadow: 0 0 15px #00f2ff; display: inline-block;
-    animation: pulse 2s infinite;
+    width: 15px; height: 15px; background: #00f2ff; border-radius: 50%;
+    box-shadow: 0 0 15px #00f2ff; animation: pulse 2s infinite;
 }
 
+.aura-orb.center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5; }
+
 @keyframes pulse {
-    0% { transform: scale(0.95); opacity: 0.7; }
-    50% { transform: scale(1.1); opacity: 1; }
-    100% { transform: scale(0.95); opacity: 0.7; }
+    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
 }
+
+.aura-container { margin-top: auto; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
